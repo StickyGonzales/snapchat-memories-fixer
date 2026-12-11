@@ -57,7 +57,7 @@ def write_jpeg(bk, path, arr, with_exif=True):
         data = bk.encode_jpeg(torch.from_numpy(u8).cuda())
     else:
         buf = io.BytesIO()
-        Image.fromarray(u8, "RGB").save(buf, "JPEG", quality=95)
+        Image.fromarray(u8).save(buf, "JPEG", quality=95)
         data = buf.getvalue()
     if with_exif:
         data = data[:2] + exif_app1() + data[2:]
@@ -70,7 +70,7 @@ def write_layer(path, w, h, boxes):
     a = np.zeros((h, w, 4), dtype=np.float32)
     for (x0, y0, x1, y1), rgba in boxes:
         a[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)] = rgba
-    Image.fromarray(np.clip(np.rint(a * 255), 0, 255).astype(np.uint8), "RGBA").save(path)
+    Image.fromarray(np.clip(np.rint(a * 255), 0, 255).astype(np.uint8)).save(path)
 
 
 def read_rgb(bk, path):

@@ -29,7 +29,7 @@ class CpuBackend:
         """Bilinear resize with anti-aliasing (Pillow's resampler, per channel)."""
         if a.shape[0] == h and a.shape[1] == w:
             return a
-        chans = [np.asarray(Image.fromarray(np.ascontiguousarray(a[..., c]), "F").resize((w, h), Image.BILINEAR))
+        chans = [np.asarray(Image.fromarray(np.ascontiguousarray(a[..., c], dtype=np.float32)).resize((w, h), Image.BILINEAR))
                  for c in range(a.shape[2])]
         return np.stack(chans, axis=2)
 
@@ -67,7 +67,7 @@ class CpuBackend:
     # --- writing -------------------------------------------------------------------
     def encode_jpeg(self, u8, quality=95):
         buf = io.BytesIO()
-        Image.fromarray(self.to_numpy(u8), "RGB").save(buf, "JPEG", quality=quality, subsampling="4:2:0")
+        Image.fromarray(self.to_numpy(u8)).save(buf, "JPEG", quality=quality, subsampling="4:2:0")
         return buf.getvalue()
 
 

@@ -82,7 +82,7 @@ def merge_photo(bk, main, overlay, dst, limit, workdir, exiftool=None):
         with Image.open(main) as src_im:
             info = {k: v for k, v in src_im.info.items() if k in ("icc_profile", "exif", "dpi")}
         buf = io.BytesIO()
-        Image.fromarray(bk.to_numpy(out), "RGB").save(buf, "PNG", **info)
+        Image.fromarray(bk.to_numpy(out)).save(buf, "PNG", **info)
         new = buf.getvalue()
     else:
         new = bk.encode_jpeg(out, quality=95)
@@ -116,7 +116,7 @@ def write_layer_png(bk, layer, placement, quarter_turns, path):
         rgba = np.concatenate(straight, axis=2)
     else:
         rgba = bk.torch.cat(straight, dim=2)
-    Image.fromarray(bk.to_numpy(bk.to_uint8(bk.clamp01(rgba))), "RGBA").save(path)
+    Image.fromarray(bk.to_numpy(bk.to_uint8(bk.clamp01(rgba)))).save(path)
 
 
 def merge_video(bk, tools, main, overlay, dst, limit, workdir, gpu, exiftool=None, info=None):
