@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "snapchat-memories-fixer"
+dynamic = ["version"]
+description = "Rebuild a Snapchat 'My Data' export: burn sticker layers onto photos and videos, and join videos cut into 10 second pieces."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+dependencies = ["numpy", "Pillow"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Multimedia :: Video",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+snapchat-memories-fixer = "snapchat_memories_fixer.cli:main"
+
+[tool.setuptools]
+packages = ["snapchat_memories_fixer"]
+
+[tool.setuptools.dynamic]
+version = {attr = "snapchat_memories_fixer.__version__"}
