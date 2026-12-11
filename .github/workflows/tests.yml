@@ -6,16 +6,20 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         include:
+          # oldest supported Python, older ffmpeg (6.1), no exiftool
           - python: "3.9"
+            os: ubuntu-24.04
             exiftool: false
+          # newer Python and ffmpeg, with exiftool
           - python: "3.12"
+            os: ubuntu-latest
             exiftool: true
-    name: Python ${{ matrix.python }}, exiftool ${{ matrix.exiftool }}
+    name: Python ${{ matrix.python }} (${{ matrix.os }}), exiftool ${{ matrix.exiftool }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
