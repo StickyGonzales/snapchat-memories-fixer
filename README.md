@@ -39,7 +39,7 @@ You need:
 Then install the tool:
 
 ```
-pip install git+https://github.com/OWNER/snapchat-memories-fixer
+pip install git+https://github.com/StickyGonzales/snapchat-memories-fixer
 ```
 
 Or download this folder and run `pip install .` inside it.
